@@ -304,7 +304,7 @@ intelligent-education-system/
 
 2. **关于本地大模型的说明**：本项目完成于 **2023年**（2024届本科毕业设计）。在当时，本地大模型尚属少数玩家的探索领域，主流方案多为调用第三方 API（OpenAI GPT、百度文心等）来实现 AI 功能。项目预留了 GPT4All / ChatGLM-6B 等本地模型接口，但实际部署时以 API 方式为主。如需完整本地化，可将 `gpt4all/` 和 `chatglm-6b/` 目录下的模型文件补充完整即可。
 
-2. **hardcoded路径**：原项目部分代码包含 Windows 硬编码路径（如 `C:/Users/kndhjk/PycharmProjects/...`），已将此类路径标记，请根据实际环境修改。
+2. **硬编码路径**：原项目部分代码包含 Windows 硬编码路径，已将此类路径标记，请根据实际环境修改。
 
 3. **数据库安全**：`db.py` 中的密码（`mmmmmm`）为明文存储，请勿用于生产环境。
 
@@ -314,10 +314,10 @@ intelligent-education-system/
 
 ## 📝 原项目信息
 
-- **作者**：赵明 (kndhjk)
-- **类型**：本科毕业设计
-- **时间**：2023年（2024届本科毕业设计）
-- **技术方向**：PyQt5桌面应用 + AI大模型集成（API调用为主，本地模型为辅）
+- **Author / 作者**：kndhjk
+- **Type / 类型**：Undergraduate Graduation Project / 本科毕业设计
+- **Year / 时间**：2023 (Class of 2024 / 2024届)
+- **Tech Stack / 技术方向**：PyQt5 Desktop App + AI LLM Integration (API-first, local models optional) / PyQt5桌面应用 + AI大模型集成（API调用为主，本地模型为辅）
 
 ---
 
