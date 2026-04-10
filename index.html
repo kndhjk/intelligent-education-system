@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>贪吃蛇游戏</title>
+    <style>
+   body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #f0f0f0 0%, #d4d4d4 100%);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* 防止滚动条出现 */
+}
+
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.game-board {
+	background-image: url('C:/Users/kndhjk/PycharmProjects/graduatedDesign/grass.png'); /* 替换为背景图片路径，如果你选择使用 */
+    display: grid;
+    grid-template-columns: repeat(20, 20px);
+    grid-template-rows: repeat(20, 20px);
+    margin-bottom: 10px;
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ddd;
+}
+
+.snake {
+    background-image: url('C:/Users/kndhjk/PycharmProjects/graduatedDesign/long.png'); /* 替换为蛇身或蛇头的图片路径 */
+    background-size: cover; /* 确保图片覆盖整个单元格 */
+}
+
+.food {
+    background-image: url('C:/Users/kndhjk/PycharmProjects/graduatedDesign/apple.png'); /* 替换为食物的图片路径 */
+    background-size: cover; /* 确保图片覆盖整个单元格 */
+}
+.info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto; /* 允许垂直滚动 */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 800px; /* 设定宽度 */
+    height: 600px; /* 设定高度 */
+    margin: 20px auto; /* 水平居中显示 */
+}
+
+.info-content {
+    margin-top: 20px;
+    text-align: justify; /* 文本两端对齐 */
+    overflow-y: auto; /* 如有需要，允许内容滚动 */
+    max-height: 500px; /* 限制最大高度，确保整体容器不超过600px */
+    width: 100%; /* 利用可用宽度 */
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    border-radius: 5px;
+}
+
+.score-board {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: 20px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div id="game-board" class="game-board"></div>
+        <div id="score-board" class="score-board">分数: 0</div>
+    </div>
+    <div class="info-container" style="width: 800px; height: 600px;">
+    <img src="C:/Users/kndhjk/PycharmProjects/graduatedDesign/naruto.png" alt="Image Description" width="300px">
+    <div class="info-content">
+        <h3>项目说明</h3>
+        <p>这个项目是一个智能教育评测系统，旨在为教师和学生提供一个交互式的学习和评估平台。通过这个系统，教师能够发布作业、监控学生的学习进度，并给予个性化的反馈。学生则可以在平台上完成作业，查看自己的学习状态，并接受来自教师的指导。此外，系统内置的通讯中心允许学生与教师之间进行有效的沟通，确保学习的连续性和互动性。
+整个系统的设计考虑到了用户友好性和互动性，通过图形用户界面(GUI)简化了操作流程，使得用户能够轻松上手。系统的界面设计清新简约，旨在为用户提供一个舒适、无压力的使用体验。此外，我们还通过设置图标、自定义样式等元素，增强了应用的视觉效果，使得整个平台既美观又实用。
+
+通过这个智能教育评测系统，我们希望能够促进教学和学习的现代化，使教育过程更加高效、互动和乐趣化。同时，通过引入游戏化元素作为学习激励，鼓励学生更加积极地参与到学习中来，达到更好的教育效果.</p>
+    </div>
+</div>
+
+	<div id="modal" class="modal">
+	    <div class="modal-content">
+	        <p>Game Over. 是否重新开始游戏？</p>
+	        <button id="restart-game">重新开始</button>
+	    </div>
+
+    <script>
+		const boardSize = 20;
+let snake = [{ x: 11, y: 11 }];
+let food = { x: 5, y: 5 };
+let direction = { x: 0, y: 0 };
+let speed = 200; // 初始速度为 200 毫秒
+let gameInterval;
+let score = 0; // 初始分数
+
+const gameBoard = document.getElementById("game-board");
+
+function setup() {
+    document.addEventListener("keydown", changeDirection);
+    gameInterval = setInterval(gameLoop, speed);
+    createBoard();
+    placeFood();
+}
+
+function createBoard() {
+    gameBoard.innerHTML = "";
+    for (let i = 0; i < boardSize; i++) {
+        for (let j = 0; j < boardSize; j++) {
+            const cell = document.createElement("div");
+            cell.classList.add("cell");
+            gameBoard.appendChild(cell);
+        }
+    }
+}
+
+function placeFood() {
+    const foodCell = gameBoard.children[food.y * boardSize + food.x];
+    foodCell.classList.add("food");
+}
+
+function gameLoop() {
+    if (isGameOver()) {
+        endGame();
+        return;
+    }
+
+    update();
+    draw();
+}
+
+function isGameOver() {
+    const head = snake[0];
+    return (
+        head.x < 0 || head.x >= boardSize ||
+        head.y < 0 || head.y >= boardSize ||
+        snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y)
+    );
+}
+
+function resetGame() {
+    clearInterval(gameInterval); // 停止当前游戏循环
+    score = 0; // 重置分数
+    document.getElementById("score-board").innerText = "分数: 0";
+    // 重置游戏状态
+    snake = [{ x: 11, y: 11 }]; // 重置蛇的位置
+    food = { x: 5, y: 5 };      // 重置食物的位置
+    direction = { x: 0, y: 0 }; // 重置蛇的移动方向
+    speed = 200;                // 重置速度
+
+    // 重新开始游戏循环
+    gameInterval = setInterval(gameLoop, speed);
+    createBoard();
+    placeFood();
+}
+
+function endGame() {
+    clearInterval(gameInterval);
+    if (confirm("Game Over. 是否重新开始游戏？")) {
+        resetGame();
+    }
+    // 如果用户点击了“取消”，游戏将保持在 Game Over 状态
+}
+
+
+function update() {
+   const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+        placeNewFood();
+        increaseSpeed();
+        increaseScore(); // 增加分数
+    } else {
+        snake.pop();
+    }
+}
+function increaseScore() {
+    score += 10; // 每吃一个果实加 10 分
+    document.getElementById("score-board").innerText = "分数: " + score;
+}
+
+function draw() {
+    const cells = document.querySelectorAll(".cell");
+    cells.forEach(cell => cell.classList.remove("snake", "food"));
+    snake.forEach(segment => {
+        const index = segment.y * boardSize + segment.x;
+        cells[index].classList.add("snake");
+    });
+    placeFood();
+}
+
+function changeDirection(event) {
+    switch (event.key) {
+        case 'w':
+            if (direction.y === 0) direction = { x: 0, y: -1 };
+            break;
+        case 's':
+            if (direction.y === 0) direction = { x: 0, y: 1 };
+            break;
+        case 'a':
+            if (direction.x === 0) direction = { x: -1, y: 0 };
+            break;
+        case 'd':
+            if (direction.x === 0) direction = { x: 1, y: 0 };
+            break;
+    }
+}
+
+function placeNewFood() {
+    let newFoodPos;
+    do {
+        newFoodPos = {
+            x: Math.floor(Math.random() * boardSize),
+            y: Math.floor(Math.random() * boardSize)
+        };
+    } while (snake.some(segment => segment.x === newFoodPos.x && segment.y === newFoodPos.y));
+
+    food = newFoodPos;
+}
+
+function increaseSpeed() {
+    speed *= 0.99; // 每次吃到食物，速度提高 1%
+    clearInterval(gameInterval);
+    gameInterval = setInterval(gameLoop, speed);
+}
+
+setup();
+
+		
+	</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# PyInstaller
+*.spec
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Model files (too large for Git)
+*.bin
+*.gguf
+*.ggml
+*.gguf2
+
+# Large data files
+*.csv (only for grade_statistics if large)
+!.grade_statistics/Students.csv
+!.grade_statistics/Grade.csv
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database files
+*.db
+*.sqlite
+
+# Audio recordings
+*.wav
+!assets/*.wav
+output.wav
+
+# PyQt compiled UI files
+*.ui
